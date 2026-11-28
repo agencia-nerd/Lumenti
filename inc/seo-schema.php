@@ -55,16 +55,25 @@ add_filter('wpseo_schema_organization', function ($data) {
         'telephone'        => trim((string) ($contacto['telefono_citas'] ?? '')),
         'email'            => sanitize_email((string) ($contacto['correo'] ?? '')),
         'medicalSpecialty' => ['Psychiatric'],
-        'address'          => $direccion === '' ? null : [
-            '@type'          => 'PostalAddress',
-            'streetAddress'  => $direccion,
-            'addressRegion'  => 'Lima',
-            'addressCountry' => 'PE',
-        ],
+        'address'          => $direccion === '' ? null : lumenti_schema_direccion($direccion),
     ]);
 
     return $data;
 });
+
+/*
+ * PostalAddress a partir del campo de dirección (un solo texto). Con el formato "Calle 123, Distrito 15038" separa
+ * calle, distrito (addressLocality) y código postal; con otro formato, todo va en streetAddress.
+ */
+function lumenti_schema_direccion(string $direccion): array
+{
+    $partes = ['streetAddress' => $direccion];
+    if (preg_match('/^(.+),\s*([^,\d][^,]*?)\s+(\d{5})$/u', $direccion, $m)) {
+        $partes = ['streetAddress' => trim($m[1]), 'addressLocality' => trim($m[2]), 'postalCode' => $m[3]];
+    }
+
+    return ['@type' => 'PostalAddress'] + $partes + ['addressRegion' => 'Lima', 'addressCountry' => 'PE'];
+}
 
 // Tipo de la página (WebPage de Yoast) según el contenido, y a qué se refiere.
 add_filter('wpseo_schema_webpage', function ($data) {
