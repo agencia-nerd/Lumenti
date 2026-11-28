@@ -20,6 +20,9 @@ defined('ABSPATH') || exit;
  *   variante          ('' | service)  service = Psiquiatría, Psicología, Informes, FAQ, Empresas; '' = Condición.
  *   id                (string)  id del h1. Por defecto lm-page-title.
  *   ajustar           (bool)  data-lm-fit-title: el JS achica el título si una línea no cabe (Condición).
+ *   h1                (titulo | etiqueta)  qué va en el h1. Por defecto titulo. Con etiqueta (Condición) el h1 es la
+ *                                   etiqueta (el nombre de la condición, para buscadores) y el título grande va en un <p>
+ *                                   con las mismas clases: el diseño no cambia.
  */
 
 $lumenti_titulo = trim((string) ($args['titulo'] ?? ''));
@@ -50,6 +53,11 @@ $lumenti_acciones = array_filter((array) ($args['acciones'] ?? []), 'is_array');
 $lumenti_id = (string) ($args['id'] ?? 'lm-page-title');
 $lumenti_variante = ($args['variante'] ?? '') === 'service' ? ' lm-page-hero--service' : '';
 
+// h1 en la etiqueta solo si hay etiqueta; si no, el título sigue siendo el h1.
+$lumenti_h1_etiqueta = ($args['h1'] ?? '') === 'etiqueta' && trim($lumenti_etiqueta) !== '';
+$lumenti_tag_titulo = $lumenti_h1_etiqueta ? 'p' : 'h1';
+$lumenti_tag_etiqueta = $lumenti_h1_etiqueta ? 'h1' : 'p';
+
 $lumenti_breadcrumb = $args['breadcrumb'] ?? false;
 if ($lumenti_breadcrumb && !isset($lumenti_breadcrumb['items'])) {
     $lumenti_breadcrumb = ['items' => $lumenti_breadcrumb];
@@ -61,11 +69,11 @@ if ($lumenti_breadcrumb && !isset($lumenti_breadcrumb['items'])) {
         get_template_part('template-parts/components/breadcrumb', null, $lumenti_breadcrumb);
     } ?>
     <div class="lm-page-hero__top">
-        <h1 class="lm-page-hero__title" id="<?= esc_attr($lumenti_id) ?>"<?= !empty($args['ajustar']) ? ' data-lm-fit-title' : '' ?>>
+        <<?= $lumenti_tag_titulo ?> class="lm-page-hero__title"<?= $lumenti_h1_etiqueta ? '' : ' id="' . esc_attr($lumenti_id) . '"' ?><?= !empty($args['ajustar']) ? ' data-lm-fit-title' : '' ?>>
             <?php foreach ($lumenti_lineas as [$lumenti_texto, $lumenti_verde]) : ?>
                 <span class="lm-page-hero__title-mask"><span class="lm-page-hero__title-line<?= $lumenti_verde ? ' lm-page-hero__title-line--accent' : '' ?>"><?= lumenti_highlight($lumenti_texto) ?></span></span>
             <?php endforeach; ?>
-        </h1>
+        </<?= $lumenti_tag_titulo ?>>
         <?php if ($lumenti_nota !== '') : ?>
             <p class="lm-page-hero__note"><span class="lm-page-hero__note-text"><?= esc_html($lumenti_nota) ?></span></p>
         <?php endif; ?>
@@ -73,7 +81,7 @@ if ($lumenti_breadcrumb && !isset($lumenti_breadcrumb['items'])) {
     <?php if ($lumenti_etiqueta !== '' || $lumenti_bajada !== '' || $lumenti_acciones) : ?>
         <div class="lm-page-hero__intro">
             <?php if ($lumenti_etiqueta !== '') : ?>
-                <p class="lm-eyebrow lm-eyebrow--dot lm-page-hero__eyebrow"><?= esc_html($lumenti_etiqueta) ?></p>
+                <<?= $lumenti_tag_etiqueta ?> class="lm-eyebrow lm-eyebrow--dot lm-page-hero__eyebrow"<?= $lumenti_h1_etiqueta ? ' id="' . esc_attr($lumenti_id) . '"' : '' ?>><?= esc_html($lumenti_etiqueta) ?></<?= $lumenti_tag_etiqueta ?>>
             <?php endif; ?>
             <?php if ($lumenti_bajada !== '') : ?>
                 <p class="lm-page-hero__lead"><span class="lm-page-hero__lead-text"><?= esc_html($lumenti_bajada) ?></span></p>

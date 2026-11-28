@@ -10,7 +10,7 @@ defined('ABSPATH') || exit;
  *   url              (string, sí)  ficha del especialista.
  *   cargo            (string)  etiqueta principal (ej. 'Médica psiquiatra').
  *   cargo_destacado  (string)  segunda etiqueta (ej. 'Directora médica de Lumenti').
- *   foto             ('assets/img/esp/x.webp' | imagen ACF | ID)  cuadrada; decorativa (alt="").
+ *   foto             ('assets/img/esp/x.webp' | imagen ACF | ID)  cuadrada; alt "Foto de {nombre}".
  *   tipo             (psiquiatra | psicologo)  data-tipo, para las pills del carrusel y el filtro.
  *   poblacion        (array de textos)
  *   atiende          (array)  textos, o ['texto' => 'Depresión', 'clave' => 'dep'] (la clave va a data-atiende).
@@ -51,7 +51,9 @@ if ($lumenti_mensaje === '') {
     $lumenti_mensaje = sprintf(__('Hola, quisiera agendar una cita con %s.', 'lumenti'), $lumenti_articulo . $lumenti_nombre);
 }
 $lumenti_contexto = ($args['whatsapp_contexto'] ?? '') === 'corporativo' ? 'corporativo' : 'citas';
-$lumenti_foto = lumenti_theme_image($args['foto'] ?? '', ['class' => 'lm-card-especialista__photo', 'alt' => '', 'width' => 600, 'height' => 600, 'size' => 'medium_large']);
+// alt con el nombre (para Google Imágenes). El enlace de la foto es aria-hidden, así que el lector de pantalla
+// no lo repite: el nombre lo lee una sola vez, en el título de la card.
+$lumenti_foto = lumenti_theme_image($args['foto'] ?? '', ['class' => 'lm-card-especialista__photo', 'alt' => sprintf(__('Foto de %s', 'lumenti'), $lumenti_nombre), 'width' => 600, 'height' => 600, 'size' => 'medium_large']);
 ?>
 <article class="lm-card-especialista" data-lm-specialist data-tipo="<?= esc_attr($lumenti_tipo) ?>" data-nombre="<?= esc_attr($lumenti_nombre) ?>" data-poblacion="<?= esc_attr(implode('|', $lumenti_poblacion)) ?>" data-atiende="<?= esc_attr(implode('|', $lumenti_claves)) ?>" data-idiomas="<?= esc_attr(implode('|', $lumenti_idiomas)) ?>">
     <div class="lm-card-especialista__head">
