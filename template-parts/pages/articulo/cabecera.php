@@ -5,7 +5,7 @@ defined('ABSPATH') || exit;
  * Artículo → cabecera (specs/articulo.md). Grupo ACF: Artículo → articulo_cabecera (bajada). Los minutos de lectura
  * se calculan del contenido (lumenti_reading_time, inc/helpers/lectura.php).
  * Abre <article class="lm-article"> (lo cierra contenido.php). Título de la entrada, primera categoría, bajada
- * (el extracto si el campo está vacío), minutos de lectura e imagen destacada (eager; alt del adjunto o, si falta,
+ * (el extracto si el campo está vacío), fecha de publicación, minutos de lectura e imagen destacada (eager; alt del adjunto o, si falta,
  * el título). Sin imagen destacada no se imprime el figure.
  */
 
@@ -34,9 +34,12 @@ $lumenti_img = lumenti_image(get_post_thumbnail_id() ?: null, ['class' => 'lm-ar
         <?php if ($lumenti_cabecera['bajada'] !== '') : ?>
             <p class="lm-lead lm-article__excerpt"><?= lumenti_highlight($lumenti_cabecera['bajada']) ?></p>
         <?php endif; ?>
+        <p class="lm-article__meta">
+            <time datetime="<?= esc_attr(get_the_date('c')) ?>"><?= esc_html(get_the_date(__('j \d\e F \d\e Y', 'lumenti'))) ?></time>
         <?php if ($lumenti_lectura !== '') : ?>
-            <p class="lm-article__meta"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><?= esc_html($lumenti_lectura) ?></p>
+            <span aria-hidden="true">·</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg><?= esc_html($lumenti_lectura) ?>
         <?php endif; ?>
+        </p>
     </header>
     <?php if ($lumenti_img !== '') : ?>
         <figure class="lm-article__media"><?= $lumenti_img ?></figure>

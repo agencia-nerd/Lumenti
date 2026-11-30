@@ -24,7 +24,7 @@
                     "name": "slides",
                     "aria-label": "",
                     "type": "repeater",
-                    "instructions": "Slides del hero, en orden. Máximo: 2. El título del primero es el `h1` de la página",
+                    "instructions": "Slides del hero, en orden. Máximo: 2.",
                     "required": 1,
                     "conditional_logic": 0,
                     "wrapper": {
@@ -1352,5 +1352,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1793724689
+    "modified": 1796062511
 }

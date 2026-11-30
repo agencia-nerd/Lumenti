@@ -36,7 +36,7 @@
 
 | Campo | Tipo | Descripción | Valor actual | Requerido |
 |---|---|---|---|---|
-| `home_hero_slides` | repeater | Slides del hero, en orden. Máximo: 2. El título del primero es el `h1` de la página | — | sí |
+| `home_hero_slides` | repeater | Slides del hero, en orden. Máximo: 2. | — | sí |
 | `home_hero_slides.pestana` | text | Nombre de la pestaña del slide; el número se agrega solo. | INTEGRAL | sí |
 | `home_hero_slides.titulo` | textarea | Título del slide; cada línea del título va en una línea (Enter). Para dejar una línea en color de acento, enciérrala entre asteriscos: *ETAPA DE LA VIDA*. Usa Enter para pasar a otra línea. | SALUD MENTAL<br>INTEGRAL PARA CADA<br>*ETAPA DE LA VIDA* | sí |
 | `home_hero_slides.bajada` | textarea | Texto bajo el título. | Consultorio especializado en psiquiatría y psicología para niños, adolescentes y adultos, con atención presencial y virtual. | sí |

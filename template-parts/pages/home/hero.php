@@ -3,7 +3,8 @@ defined('ABSPATH') || exit;
 
 /*
  * Inicio · hero (specs/home.md → hero, grupo ACF home_hero). Slider con pestañas: src/js/modules/home.js (heroSlider,
- * ganchos data-lm-hero-*). Solo el primer slide lleva h1; los demás h2. Contenido: get_field('home_hero').
+ * ganchos data-lm-hero-*). Los títulos de los slides son h2; el h1 de la portada es un texto fijo oculto (sr-only) que
+ * nombra el servicio y el lugar para buscadores y lectores de pantalla. Contenido: get_field('home_hero').
  */
 
 $lumenti_hero = get_field('home_hero') ?: [];
@@ -16,13 +17,13 @@ $lumenti_sello = [
 // Posición de cada palabra sobre el círculo del sello (largo del trazado ≈ 371 con letra de 12): reparte las tres palabras con hueco parejo.
 $lumenti_sello_offsets = ['61.78', '183', '297'];
 ?>
+<h1 class="sr-only"><?= esc_html__('Lumenti: psiquiatría y psicología en Santiago de Surco, Lima', 'lumenti') ?></h1>
 <section class="lm-home-hero" aria-roledescription="carrusel" aria-label="<?= esc_attr__('Destacados', 'lumenti') ?>" data-lm-hero data-lm-section="hero">
     <?php foreach ($lumenti_slides as $lumenti_i => $lumenti_slide) : ?>
         <span aria-hidden="true" class="lm-home-hero__number <?= $lumenti_i === 0 ? 'is-active' : 'is-hidden' ?>" data-lm-hero-num="<?= (int) $lumenti_i ?>"><?= esc_html(sprintf('%02d', $lumenti_i + 1)) ?></span>
     <?php endforeach; ?>
     <div class="lm-home-hero__content">
         <?php foreach ($lumenti_slides as $lumenti_i => $lumenti_slide) :
-            $lumenti_tag = $lumenti_i === 0 ? 'h1' : 'h2';
             // Cada línea del título es una línea del textarea; la que va entre asteriscos es la de acento.
             $lumenti_lineas = array_values(array_filter(array_map('trim', preg_split('/\R/',(string) ($lumenti_slide['titulo'] ?? '')))));
             $lumenti_ultima = count($lumenti_lineas) - 1;
@@ -31,14 +32,14 @@ $lumenti_sello_offsets = ['61.78', '183', '297'];
         ?>
             <?php // Los slides ocultos llevan inert: su botón no recibe foco (home.js lo alterna al cambiar de slide). ?>
             <div class="lm-home-hero__slide <?= $lumenti_i === 0 ? 'is-active' : 'is-hidden' ?>" id="lm-hero-slide-<?= (int) $lumenti_i ?>" role="tabpanel" aria-labelledby="lm-hero-tab-<?= (int) $lumenti_i ?>" aria-hidden="<?= $lumenti_i === 0 ? 'false' : 'true' ?>"<?= $lumenti_i === 0 ? '' : ' inert' ?> data-lm-hero-text="<?= (int) $lumenti_i ?>">
-                <<?= $lumenti_tag ?> class="lm-home-hero__title">
+                <h2 class="lm-home-hero__title">
                     <?php foreach ($lumenti_lineas as $lumenti_n => $lumenti_linea) :
                         $lumenti_acento = (bool) preg_match('/^\*(.+)\*$/u', $lumenti_linea, $lumenti_m);
                         $lumenti_mod = $lumenti_acento ? ' lm-home-hero__title-line--accent' : ($lumenti_n > 0 && $lumenti_n < $lumenti_ultima ? ' lm-home-hero__title-line--middle' : '');
                     ?>
                         <span class="lm-home-hero__title-mask"><span class="lm-home-hero__title-line<?= esc_attr($lumenti_mod) ?>"><?= lumenti_highlight($lumenti_acento ? trim($lumenti_m[1]) : $lumenti_linea) ?></span></span>
                     <?php endforeach; ?>
-                </<?= $lumenti_tag ?>>
+                </h2>
                 <?php if ($lumenti_bajada !== '') : ?>
                     <div class="lm-home-hero__lead-mask"><p class="lm-home-hero__lead"><?= esc_html($lumenti_bajada) ?></p></div>
                 <?php endif; ?>
