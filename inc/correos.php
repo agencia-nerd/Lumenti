@@ -573,7 +573,7 @@ function lumenti_email_empresas_confirmacion(array $d): array
 function lumenti_email_newsletter_bienvenida(array $d): array
 {
     $contacto = lumenti_email_contacto();
-    $intro = __('Cada cierto tiempo te enviaremos artículos escritos por nuestro equipo de psiquiatras y psicólogos: ansiedad, sueño, crianza, tratamientos y otros temas de salud mental, explicados con claridad y sin alarmar.', 'lumenti');
+    $intro = __('Cada cierto tiempo te enviaremos artículos de Lumenti sobre ansiedad, sueño, crianza, tratamientos y otros temas de salud mental, explicados con claridad y sin alarmar.', 'lumenti');
     $articulos = lumenti_email_articulos(3);
     $blog = (int) get_option('page_for_posts');
     $blog_url = $blog ? (string) get_permalink($blog) : home_url('/blog/');
